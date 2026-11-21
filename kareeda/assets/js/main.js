@@ -42,7 +42,7 @@
 
   /* ---- reveal on scroll ---- */
   var targets = document.querySelectorAll(
-    ".section-head, .concept-card, .menu-block, .ig-grid, .info-row, .access-info, .access-map"
+    ".section-head, .concept-card, .plate, .menu-block, .ig-grid, .info-row, .access-info, .access-map"
   );
   Array.prototype.forEach.call(targets, function (el) {
     el.classList.add("reveal");
