@@ -1,23 +1,23 @@
 /* =========================================================
    kareeda -- Curry, Drink & Dessert, Okayama
-   Static site stylesheet  —  "jazz bar at night" theme
+   Static site stylesheet  —  white base theme
    ========================================================= */
 
 :root{
-  --night:       #0e0c0a;   /* deepest background (hero / footer) */
-  --night-2:     #15110e;   /* section background                 */
-  --night-3:     #1d1813;   /* panels / cards                     */
-  --walnut:      #2a2119;   /* hover / raised panels              */
-  --brass:       #c9a15a;   /* brass / amber accent               */
-  --brass-soft:  #e3c58c;   /* light brass for text on dark       */
-  --brass-deep:  #9c7a3c;
+  --night:       #ffffff;   /* base background (hero / footer)    */
+  --night-2:     #faf7f2;   /* section background (warm off-white) */
+  --night-3:     #ffffff;   /* panels / cards                     */
+  --walnut:      #f5eee3;   /* hover / raised panels              */
+  --brass:       #9a7235;   /* brass / amber accent               */
+  --brass-soft:  #7d5a24;   /* deeper brass for text on white     */
+  --brass-deep:  #6e4f1f;
   --spice:       #c8692f;   /* curry spice orange                 */
   --wine:        #7a2e2e;   /* dessert / wine red                 */
-  --cream:       #eee5d3;   /* main text on dark                  */
-  --cream-soft:  rgba(238,229,211,.66);
-  --cream-faint: rgba(238,229,211,.42);
-  --line:        rgba(201,161,90,.22);   /* brass hairline        */
-  --line-soft:   rgba(238,229,211,.1);
+  --cream:       #2a211a;   /* main text                          */
+  --cream-soft:  rgba(42,33,26,.74);
+  --cream-faint: rgba(42,33,26,.52);
+  --line:        rgba(154,114,53,.3);    /* brass hairline        */
+  --line-soft:   rgba(42,33,26,.1);
 
   --maxw: 1120px;
   --pad: clamp(20px, 5vw, 64px);
@@ -72,7 +72,7 @@ strong{ font-weight:700; }
 /* film grain shared by dark panels */
 .hero::after,
 .site-footer::after{
-  content:""; position:absolute; inset:0; pointer-events:none; opacity:.35;
+  content:""; position:absolute; inset:0; pointer-events:none; opacity:.12;
   background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='140' height='140'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.5'/%3E%3C/svg%3E");
   mix-blend-mode:overlay;
 }
@@ -86,7 +86,7 @@ strong{ font-weight:700; }
   transition:background .35s var(--ease), box-shadow .35s var(--ease);
 }
 .site-header.is-scrolled{
-  background:rgba(14,12,10,.9);
+  background:rgba(255,255,255,.92);
   backdrop-filter:blur(10px);
   box-shadow:0 1px 0 var(--line);
 }
@@ -99,9 +99,9 @@ strong{ font-weight:700; }
 .brand-mark{  /* tiny curry plate: rice + curry */
   width:32px; height:32px; border-radius:50%; flex:0 0 auto;
   background:
-    radial-gradient(circle, transparent 0 62%, var(--night-3) 64% 100%),
-    linear-gradient(110deg, var(--cream) 0 46%, var(--spice) 50%);
-  box-shadow:inset 0 0 0 1px rgba(201,161,90,.6);
+    radial-gradient(circle, transparent 0 62%, #fff 64% 100%),
+    linear-gradient(110deg, #f3ead9 0 46%, var(--spice) 50%);
+  box-shadow:inset 0 0 0 1px rgba(154,114,53,.6);
 }
 .brand-text{ display:flex; flex-direction:column; line-height:1.1; }
 .brand-en{ font-family:var(--display); font-style:italic; font-weight:600; font-size:1.5rem; letter-spacing:.05em; }
@@ -154,7 +154,7 @@ strong{ font-weight:700; }
 .btn:hover{ transform:translateY(-2px); }
 .btn-primary{
   background:var(--brass); color:var(--night);
-  box-shadow:0 0 0 1px var(--brass), 0 14px 30px -14px rgba(201,161,90,.7);
+  box-shadow:0 0 0 1px var(--brass), 0 14px 30px -14px rgba(154,114,53,.55);
 }
 .btn-primary:hover{ background:var(--brass-soft); }
 .btn-ghost{ border:1px solid var(--line); color:var(--brass-soft); }
@@ -166,9 +166,9 @@ strong{ font-weight:700; }
 .hero{
   position:relative; min-height:100svh; display:flex; align-items:center;
   background:
-    radial-gradient(42% 55% at 72% 0%, rgba(227,197,140,.22), transparent 70%),   /* pendant light */
-    radial-gradient(60% 60% at 72% 45%, rgba(200,105,47,.12), transparent 70%),
-    radial-gradient(80% 70% at 0% 100%, rgba(122,46,46,.22), transparent 60%),
+    radial-gradient(42% 55% at 72% 0%, rgba(227,197,140,.18), transparent 70%),
+    radial-gradient(60% 60% at 72% 45%, rgba(200,105,47,.06), transparent 70%),
+    radial-gradient(80% 70% at 0% 100%, rgba(227,197,140,.16), transparent 60%),
     var(--night);
   color:var(--cream); overflow:hidden;
   padding-block:120px 90px;
@@ -183,9 +183,9 @@ strong{ font-weight:700; }
 .hero-title{
   font-family:var(--serif); font-weight:700;
   font-size:clamp(2.1rem, 6vw, 3.8rem); line-height:1.5;
-  letter-spacing:.06em; text-shadow:0 2px 40px rgba(0,0,0,.6);
+  letter-spacing:.06em;
 }
-.hero-title em{ font-style:normal; color:#e8955c; }
+.hero-title em{ font-style:normal; color:var(--spice); }
 .hero-lead{
   margin-top:30px; max-width:34em; font-size:clamp(.95rem, 2.4vw, 1.04rem);
   color:var(--cream-soft);
@@ -201,21 +201,20 @@ strong{ font-weight:700; }
 .hero-facts dt{ font-family:var(--display); font-size:.8rem; letter-spacing:.32em; color:var(--brass); margin-bottom:4px; }
 .hero-facts dd{ font-family:var(--serif); font-size:1.02rem; letter-spacing:.05em; }
 
-/* hero photo: fades into the night on the left */
+/* hero photo: fades into the white on the left */
 .hero-photo{
   position:absolute; inset:0 0 0 auto; width:62%; z-index:1;
-  -webkit-mask-image:linear-gradient(90deg, transparent 0%, #000 38%);
-          mask-image:linear-gradient(90deg, transparent 0%, #000 38%);
+  -webkit-mask-image:linear-gradient(90deg, transparent 0%, rgba(0,0,0,.25) 30%, #000 62%);
+          mask-image:linear-gradient(90deg, transparent 0%, rgba(0,0,0,.25) 30%, #000 62%);
 }
 .hero-photo img{
   width:100%; height:100%; object-fit:cover; object-position:60% 50%;
-  filter:brightness(.72) saturate(1.05);
+  filter:saturate(1.05);
 }
-.hero-photo::after{  /* warm dim + bottom fade */
+.hero-photo::after{  /* soft top / bottom fade into white */
   content:""; position:absolute; inset:0;
   background:
-    linear-gradient(180deg, rgba(14,12,10,.55) 0%, transparent 25%, transparent 70%, rgba(14,12,10,.85) 100%),
-    radial-gradient(70% 60% at 60% 50%, transparent 40%, rgba(14,12,10,.5) 100%);
+    linear-gradient(180deg, rgba(255,255,255,.5) 0%, transparent 22%, transparent 75%, rgba(255,255,255,.9) 100%);
 }
 
 .scroll-cue{
@@ -369,7 +368,7 @@ strong{ font-weight:700; }
   width:100% !important;
   max-width:100% !important;
   border-radius:4px !important;
-  box-shadow:0 30px 50px -30px rgba(0,0,0,.9) !important;
+  box-shadow:0 24px 44px -30px rgba(42,33,26,.35) !important;
 }
 /* placeholder shown before embed.js swaps the blockquote for an iframe */
 .ig-grid > .instagram-media:not([data-instgrm-rendered]){
@@ -413,11 +412,11 @@ strong{ font-weight:700; }
 }
 .access-map{
   border:1px solid var(--line); padding:6px; background:var(--night-3);
-  box-shadow:0 30px 50px -34px rgba(0,0,0,.9);
+  box-shadow:0 24px 44px -34px rgba(42,33,26,.35);
 }
 .access-map iframe{
   width:100%; height:min(58vw, 420px);
-  filter:grayscale(1) invert(.92) sepia(.25) contrast(.9);  /* dark, warm-toned map */
+  filter:grayscale(.4) sepia(.15);  /* soft, warm-toned map */
 }
 
 /* =========================================================
@@ -453,7 +452,7 @@ strong{ font-weight:700; }
     background:var(--night-3); padding:100px 32px 40px;
     border-left:1px solid var(--line);
     transform:translateX(100%); transition:transform .4s var(--ease);
-    box-shadow:-20px 0 60px -30px rgba(0,0,0,.9);
+    box-shadow:-20px 0 60px -30px rgba(42,33,26,.35);
   }
   .site-nav.is-open{ transform:none; }
   .site-nav ul{ flex-direction:column; align-items:flex-start; gap:22px; }
@@ -465,7 +464,7 @@ strong{ font-weight:700; }
   .menu-grid{ grid-template-columns:1fr; }
   .access-grid{ grid-template-columns:1fr; }
   .hero-photo{ width:100%; -webkit-mask-image:none; mask-image:none; }
-  .hero-photo img{ filter:brightness(.38) saturate(1.05); }
+  .hero-photo{ opacity:.18; }
 }
 
 @media (max-width: 560px){
